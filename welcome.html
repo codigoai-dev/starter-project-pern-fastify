@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome: a project skeleton</title>
+<meta name="description" content="A short manual for this starter project: the tech stack, the folder structure and how features get built.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root { --bg:#f7f8fa; --card:#fff; --fg:#17202a; --muted:#566371; --line:#dfe3e8; --accent:#2f5bea; --soft:#e8eefe; --code:#eef1f5; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#10141a; --card:#171d25; --fg:#e8ecf1; --muted:#9aa7b5; --line:#27303b; --accent:#7c9cff; --soft:#1c2740; --code:#1e2630; }
+}
+*, *::before, *::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--accent); }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:1rem; top:1rem; background:var(--card); padding:.5rem .75rem; z-index:10; }
+.wrap { width:min(100% - 2rem, 62rem); margin-inline:auto; }
+header.top { border-bottom:1px solid var(--line); background:var(--card); }
+header.top .wrap { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; align-items:center; padding:.8rem 0; }
+.brand { font-weight:700; margin-right:auto; }
+nav a { margin-right:1rem; text-decoration:none; color:var(--muted); font-size:.95rem; }
+nav a:hover { color:var(--fg); }
+.hero { display:grid; gap:2rem; grid-template-columns:1.1fr .9fr; align-items:center; padding:3.5rem 0 2.5rem; }
+.hero h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.15; margin:0 0 1rem; letter-spacing:-.02em; }
+.hero p { color:var(--muted); font-size:1.1rem; margin:0 0 1rem; }
+.tag { display:inline-block; font-size:.8rem; font-weight:600; color:var(--accent); background:var(--soft); padding:.2rem .65rem; border-radius:99px; margin-bottom:1rem; }
+section { padding:2.25rem 0; }
+h2 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; letter-spacing:-.01em; }
+h3 { font-size:1.05rem; margin:0 0 .35rem; }
+.lead { color:var(--muted); margin:0 0 1.5rem; max-width:44rem; }
+.grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:.9rem; padding:1.1rem 1.2rem; }
+.card p { margin:0; color:var(--muted); font-size:.95rem; }
+.card .ico { width:2.4rem; height:2.4rem; margin-bottom:.6rem; color:var(--accent); }
+.two { display:grid; gap:1.5rem; grid-template-columns:1fr 1fr; align-items:start; }
+.tree { background:var(--code); border-radius:.9rem; padding:1rem 1.2rem; font:.9rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-x:auto; margin:0; }
+.tree b { color:var(--accent); }
+.tree i { color:var(--muted); font-style:normal; }
+ol.steps { list-style:none; margin:0; padding:0; display:grid; gap:1rem; counter-reset:s; }
+ol.steps li { counter-increment:s; display:grid; grid-template-columns:2.4rem 1fr; gap:.9rem; background:var(--card); border:1px solid var(--line); border-radius:.9rem; padding:1rem 1.2rem; }
+ol.steps li::before { content:counter(s); width:2.4rem; height:2.4rem; border-radius:50%; background:var(--accent); color:var(--bg); font-weight:700; display:grid; place-items:center; }
+ol.steps p { margin:0; color:var(--muted); font-size:.95rem; }
+code { background:var(--code); border-radius:.35rem; padding:.1rem .4rem; font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+pre { background:var(--code); border-radius:.9rem; padding:1rem 1.2rem; overflow-x:auto; margin:0; font:.9rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+pre span { color:var(--muted); }
+.note { border-left:4px solid var(--accent); background:var(--soft); border-radius:.5rem; padding:.9rem 1.1rem; }
+.note p { margin:0; }
+figure { margin:0; }
+figcaption { color:var(--muted); font-size:.85rem; text-align:center; margin-top:.4rem; }
+svg { max-width:100%; height:auto; display:block; }
+footer { border-top:1px solid var(--line); margin-top:2rem; padding:1.5rem 0 2.5rem; color:var(--muted); font-size:.9rem; }
+.arch { display:grid; gap:.6rem; margin:0 0 2rem; }
+.arch .cols { display:grid; grid-template-columns:1.25fr 1fr; gap:.75rem; }
+.node { background:var(--card); border:2px solid var(--line); border-radius:.9rem; padding:.9rem 1.1rem; }
+.node h3 { margin:0 0 .25rem; font-size:1.05rem; }
+.node p { margin:0 0 .5rem; color:var(--muted); font-size:.93rem; }
+.node .small { font-size:.85rem; margin:.5rem 0 0; }
+.node.core { border-color:var(--accent); background:var(--soft); }
+.node.feat { border-color:var(--accent); border-style:dashed; }
+.node.db { text-align:center; }
+.badge { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; background:var(--accent); color:var(--bg); padding:.1rem .55rem; border-radius:99px; margin-bottom:.4rem; }
+.badge.alt { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+.chips { display:flex; flex-wrap:wrap; gap:.35rem; }
+.chips span { background:var(--card); border:1px solid var(--line); border-radius:.45rem; padding:.05rem .55rem; font-size:.85rem; }
+.link { margin:0; text-align:center; color:var(--muted); font-size:.85rem; }
+h3.sub { font-size:1.2rem; margin:2rem 0 .4rem; }
+.flow { list-style:none; margin:0 0 .5rem; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; }
+.flow li { position:relative; background:var(--card); border:1px solid var(--line); border-radius:.9rem; padding:.8rem 1rem; }
+.flow li:not(:last-child)::after { content:"\2192"; position:absolute; right:-1.35rem; top:50%; transform:translateY(-50%); color:var(--accent); font-weight:700; }
+.flow strong, .flow span { display:block; }
+.flow span { color:var(--muted); font-size:.9rem; }
+.grid.rules { grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr)); }
+.scroll { overflow-x:auto; }
+.tbl { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:.9rem; }
+.tbl th, .tbl td { text-align:left; vertical-align:top; padding:.65rem .9rem; border-bottom:1px solid var(--line); font-size:.94rem; }
+.tbl th { color:var(--muted); font-weight:600; }
+.tbl tr:last-child td { border-bottom:0; }
+.hero { margin-top:1.25rem; padding:3rem 2rem; border-radius:1.5rem; background:linear-gradient(135deg,var(--soft),transparent 75%); }
+.cta { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.25rem; }
+.btn { display:inline-block; background:var(--accent); color:var(--bg); font-weight:600; text-decoration:none; padding:.6rem 1.1rem; border-radius:.6rem; }
+.btn.alt { background:transparent; color:var(--accent); border:2px solid var(--accent); padding:.5rem 1rem; }
+footer p { margin:.25rem 0; }
+@media (max-width:48rem) { .hero, .two, .arch .cols { grid-template-columns:1fr; } .hero { padding:1.75rem 1.1rem; } .flow { grid-template-columns:1fr; gap:1.5rem; } .flow li:not(:last-child)::after { content:"\2193"; right:auto; left:50%; top:auto; bottom:-1.4rem; transform:translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <span class="brand">Welcome</span>
+    <nav aria-label="Sections">
+      <a href="#stack">Tech stack</a>
+      <a href="#about">About</a>
+      <a href="#why">Why this structure</a>
+      <a href="#structure">Structure</a>
+      <a href="#process">How it's built</a>
+      <a href="#commands">Commands</a>
+      <a href="#next">Next</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="hero">
+    <div>
+      <span class="tag">Welcome</span>
+      <h1>Welcome. This project is ready for your idea.</h1>
+      <p>You've started with a clean, organized foundation for building a website or web app with an AI coding agent. Nothing is built yet, on purpose. Tell your agent what you want, and it will build it in the right places.</p>
+      <p class="cta"><a class="btn" href="#about">What is this?</a> <a class="btn alt" href="#next">What do I do now?</a></p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 320 240" role="img" aria-labelledby="hero-t" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <title id="hero-t">Three stacked layers: features on top, the app wiring in the middle, the core at the bottom</title>
+        <g color="#2f5bea">
+          <rect x="40" y="150" width="240" height="56" rx="12" fill="currentColor" fill-opacity=".14"/>
+          <rect x="40" y="86" width="240" height="56" rx="12" fill="currentColor" fill-opacity=".24"/>
+          <rect x="40" y="22" width="240" height="56" rx="12" fill="currentColor" fill-opacity=".36"/>
+        </g>
+        <g fill="currentColor" stroke="none" font-size="15" font-family="system-ui,sans-serif" text-anchor="middle">
+          <text x="160" y="56">features: optional extras</text>
+          <text x="160" y="120">app: wires it up</text>
+          <text x="160" y="184">core: the foundation</text>
+        </g>
+      </svg>
+      <figcaption>Each layer only builds on the one below it.</figcaption>
+    </figure>
+  </div>
+
+  <section id="stack" aria-labelledby="stack-h">
+    <h2 id="stack-h">The tech stack</h2>
+    <p class="lead">One small app serves both the pages and the backend, so there is a single thing to run.</p>
+    <div class="grid">
+      <div class="card">
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M11 22V10l10 12V10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Fastify</h3>
+        <p>The web server: pages and API endpoints from one program.</p>
+      </div>
+      <div class="card">
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="16" cy="16" rx="12" ry="5"/><ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(120 16 16)"/></svg>
+        <h3>React</h3>
+        <p>The interface. Pages are rendered on the server, with Vite, then become interactive in the browser.</p>
+      </div>
+      <div class="card">
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="4"/><path d="M10 14h8M14 14v9M20 23c3 1 5-1 4-3-1-2-4-1-4-3s3-3 4-1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>TypeScript</h3>
+        <p>Typed code, so mistakes show up before the app runs.</p>
+      </div>
+      <div class="card">
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="16" cy="8" rx="10" ry="4"/><path d="M6 8v8c0 2.2 4.5 4 10 4s10-1.8 10-4V8M6 16v8c0 2.2 4.5 4 10 4s10-1.8 10-4v-8"/></svg>
+        <h3>PostgreSQL</h3>
+        <p>The database, used through plain SQL and the <code>pg</code> library. Needed once you store data.</p>
+      </div>
+      <div class="card">
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 3l11 6.5v13L16 29 5 22.500v-13z" stroke-linejoin="round"/><path d="M16 12v8M12 14l4-2 4 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Node.js 24 or newer</h3>
+        <p>Runs it all. That's the whole list: four dependencies, no UI library, no ORM.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">What this project is</h2>
+    <p class="lead">A skeleton, not a finished product. It gives you and your AI agent a shared map of where everything goes, so what you build stays tidy as it grows. You're seeing this page because nothing has been built yet. It disappears when your agent makes the real home page.</p>
+    <div class="grid">
+      <div class="card"><h3>What you get</h3><p>A working Fastify and React app ready for PostgreSQL, page layouts, SEO basics, friendly error pages, and a few tools to add or remove parts safely.</p></div>
+      <div class="card"><h3>What you don't get</h3><p>No theme, no sample content and no ready-made features. The look and the features are yours to decide.</p></div>
+      <div class="card"><h3>Who it's for</h3><p>Anyone building with an AI agent, technical or not. You describe what you want; the structure keeps your agent organized.</p></div>
+      <div class="card"><h3>What it doesn't do</h3><p>It doesn't check that the code your agent writes works or is secure. It keeps that code in the right place, so it's easy to find, fix, replace or remove. Review what gets built.</p></div>
+    </div>
+  </section>
+
+  <section id="why" aria-labelledby="why-h">
+    <h2 id="why-h">Why it's built this way</h2>
+    <p class="lead">Projects built with AI often start fast and then get messy. This structure is designed to stop that from happening.</p>
+    <div class="grid">
+      <div class="card"><h3>Files end up everywhere</h3><p>Every part has an assigned place, so your agent follows a map instead of inventing a new layout each time.</p></div>
+      <div class="card"><h3>One change breaks another</h3><p>Parts are isolated. Each feature lives in its own folder and can't reach into another's inner workings. The build checks it.</p></div>
+      <div class="card"><h3>Nothing is safe to remove</h3><p>Features can be turned off, removed, or replaced by a new version side by side, without touching the rest.</p></div>
+      <div class="card"><h3>People and agents collide</h3><p>Everyone works in their own feature folder, so changes rarely conflict when they're merged.</p></div>
+      <div class="card"><h3>No one knows what depends on what</h3><p>Core is what the project needs. Features are optional extras. Dependencies only point one way: features use core, never the reverse.</p></div>
+      <div class="card"><h3>Wiring by hand is slow</h3><p>A short manifest file connects a feature. Its pages, menu links, icons and slots are generated for you.</p></div>
+    </div>
+    <div class="note" style="margin-top:1.25rem"><p><strong>The trade-off:</strong> a little more structure up front, in exchange for later changes that stay small and easy to review.</p></div>
+  </section>
+
+  <section id="structure" aria-labelledby="structure-h">
+    <h2 id="structure-h">The structure</h2>
+    <p class="lead">Three parts, each with one job. The project's essentials live in <strong>core</strong>. Optional extras live in <strong>features</strong>, one folder each. A thin layer called <strong>app</strong> wires them to the web.</p>
+
+    <figure class="arch" role="img" aria-label="Diagram. The app layer renders pages from core and features. Core holds the project's essentials plus shared plumbing and works on its own. Features are optional extras that use core and fill slots on core pages. Everything stores data in PostgreSQL.">
+      <div class="node app">
+        <h3><code>app/</code> wiring only</h3>
+        <p>Server, page rendering, menu, sitemap, errors. You rarely edit it.</p>
+      </div>
+      <p class="link" aria-hidden="true">&#8595; renders pages from &#8595;</p>
+      <div class="cols">
+        <div class="node core">
+          <span class="badge">Core: always on</span>
+          <h3><code>core/</code></h3>
+          <p>Everything the project can't work without.</p>
+          <div class="chips"><span>home</span><span>products</span><span>cart</span><span>checkout</span></div>
+          <p class="small">Plus shared plumbing: database helper, SEO helper, page shells, base styles.</p>
+        </div>
+        <div class="node feat">
+          <span class="badge alt">Features: optional</span>
+          <h3><code>features/</code></h3>
+          <p>Extras you can add, remove, turn off or swap.</p>
+          <div class="chips"><span>pay-card</span><span>pay-cod</span><span>reviews</span><span>blog</span></div>
+          <p class="small">One folder each. Empty until you add one.</p>
+        </div>
+      </div>
+      <p class="link" aria-hidden="true">&#8593; features use core and fill the slots its pages offer. Core never uses a feature. &#8593;</p>
+      <div class="node db">
+        <h3>PostgreSQL</h3>
+        <p>Core and each feature keep their own tables, created by their own migration files.</p>
+      </div>
+      <figcaption>Dependencies only point one way: features &#8594; core.</figcaption>
+    </figure>
+
+    <h3 class="sub">How a folder becomes part of the app</h3>
+    <p class="lead">Core and every feature have a <code>manifest.json</code>. It lists what the folder contributes, and the build wires it up for you. You never edit a route, menu or sitemap by hand.</p>
+    <ol class="flow" aria-label="From manifest to working pages">
+      <li><strong>manifest.json</strong><span>pages, API routes, icon, slots</span></li>
+      <li><strong>Build or dev</strong><span>reads every manifest</span></li>
+      <li><strong>Generated</strong><span>routes, menu links, icons, slot content, public files</span></li>
+    </ol>
+
+    <h3 class="sub">What's inside</h3>
+    <div class="two">
+<pre class="tree" aria-label="Project folders"><b>app/</b>            <i>server, rendering, menu, sitemap, errors</i>
+<b>core/</b>           <i>the project's essentials + plumbing</i>
+  manifest.json
+  site.ts         <i>name, description, public or private</i>
+  frontend/       <i>pages, components, styles, shell, seo</i>
+  backend/        <i>database helper, loaders, api, migrations</i>
+<b>features/</b>       <i>optional extras, one folder each</i>
+<b>scripts/</b>        <i>new, remove, replace, switch, migrate, check</i>
+<b>generated/</b>      <i>built from manifests: never edit</i></pre>
+<pre class="tree" aria-label="One feature's folders"><b>features/pay-card/</b>
+  manifest.json   <i>what it adds</i>
+  icon.svg        <i>menu icon (optional)</i>
+  public/         <i>images and files</i>
+  content/        <i>fixed text and data</i>
+  frontend/
+    pages/ components/ styles/
+  backend/
+    loaders/  db.ts  lib/  api/
+    db/migrations/  db/seed.sql
+    index.ts      <i>what other features may use</i></pre>
+    </div>
+    <p class="lead" style="margin-top:.9rem">Core is built the same way as a feature, so one habit covers both. Tests sit next to the code they test, as <code>*.test.ts</code>.</p>
+
+    <h3 class="sub">Four rules the build enforces</h3>
+    <div class="grid rules">
+      <div class="card"><h3>1. Core stands alone</h3><p>Core never imports a feature. The project always works with every feature off.</p></div>
+      <div class="card"><h3>2. One-way use</h3><p>Features use core freely. To use another feature, list it in <code>requires</code> and import only its <code>index.ts</code>.</p></div>
+      <div class="card"><h3>3. Own data</h3><p>A module never queries another module's tables. It calls a function the other one offers.</p></div>
+      <div class="card"><h3>4. Manifest or nothing</h3><p>Pages, menu links, icons and slots are declared in the manifest. Generated files are never edited.</p></div>
+    </div>
+
+    <h3 class="sub">Where does it go?</h3>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th scope="col">I want to&hellip;</th><th scope="col">Put it in</th></tr></thead>
+        <tbody>
+          <tr><td>Add a page the project needs (home, products, checkout)</td><td><code>core/frontend/pages/</code> and <code>core/manifest.json</code></td></tr>
+          <tr><td>Add an optional extra (a payment method, reviews)</td><td><code>features/&lt;name&gt;/</code></td></tr>
+          <tr><td>Show an extra inside a core page</td><td>A slot the core page offers, filled from the feature's manifest</td></tr>
+          <tr><td>Create database tables and sample data</td><td><code>backend/db/migrations/</code> and <code>db/seed.sql</code>, in that module</td></tr>
+          <tr><td>Set the site name, description or private mode</td><td><code>core/site.ts</code></td></tr>
+          <tr><td>Choose colors, fonts and spacing for the whole site</td><td><code>core/frontend/styles/theme.css</code></td></tr>
+          <tr><td>Change the menu or footer markup</td><td><code>core/frontend/shell/</code></td></tr>
+          <tr><td>Style the 404, 401, 403 and 500 pages</td><td><code>theme.css</code> (<code>.error-page</code>)</td></tr>
+          <tr><td>Keep fixed text or data (plans, docs copy)</td><td><code>content/</code> inside the module</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-h">
+    <h2 id="process-h">How things get built</h2>
+    <p class="lead">You describe the idea. Your agent follows the same steps each time.</p>
+    <ol class="steps">
+      <li><div><h3>You describe what you want</h3><p>Even a rough idea is enough. The agent asks one open question if it needs more, or proposes a short plan for you to approve.</p></div></li>
+      <li><div><h3>The agent sorts it into core and features</h3><p>The core first, then optional features that plug into it.</p></div></li>
+      <li><div><h3>It generates each feature's folder</h3><p>The generator writes the manifest and starter files in <code>features/&lt;name&gt;/</code>. Routes, menu links and icons are created from the manifest.</p></div></li>
+      <li><div><h3>It fills in the code, in order</h3><p>Database tables and sample data, then backend code, then the interface, all inside that feature's folder.</p></div></li>
+      <li><div><h3>It builds, runs and checks</h3><p>Then you review the result. Later, features can be turned off, removed, or replaced by a new version without touching the others.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="commands" aria-labelledby="commands-h">
+    <h2 id="commands-h">Commands you'll see</h2>
+    <p class="lead">Your agent runs these. You don't have to.</p>
+  <pre><code>npm install                       <span># once</span>
+npm run dev                       <span># view it while building</span>
+npm run new -- shop shop          <span># create a feature with a page</span>
+npm run migrate                   <span># create database tables and sample data</span>
+npm run build &amp;&amp; npm run start   <span># the finished, minified version</span>
+npm run remove -- shop            <span># remove a feature cleanly</span></code></pre>
+  </section>
+
+  <section id="next" aria-labelledby="next-h">
+    <h2 id="next-h">What to do now</h2>
+    <p class="lead">Tell your agent what to build. For example:</p>
+    <div class="note"><p>“Build a booking site for my salon with pages for services, pricing and contact, in a calm, modern style.”</p></div>
+    <p class="lead" style="margin-top:1.25rem">This starter provides the structure. It doesn't check the code you or your agent add, so review what gets built.</p>
+    <h3>Removing this page</h3>
+    <p class="lead">Delete <code>welcome.html</code> when you make a home page. Agents do this as part of the first build.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Made by Aileen Suarez. See more at <a href="https://codigoai.dev" rel="noopener">codigoai.dev</a>.</p>
+    <p>Free to use under the <a href="#license">MIT License</a>.</p>
+    <p id="license">The license text is in the <code>LICENSE</code> file in the project folder. This page is a plain HTML file with its own styles: edit it, replace it or delete it.</p>
+  </div>
+</footer>
+</body>
+</html>
