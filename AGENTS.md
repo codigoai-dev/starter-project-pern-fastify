@@ -27,7 +27,8 @@ Apply security as you build. Decide who may use each route or action and what da
 Validate Fastify inputs with route schemas or explicit handler validation, according to how the route is registered. Bind PostgreSQL values through `query(sql, params)`.
 
 ## 1. Decide
-- **Read first:** `README.md`, `core/manifest.json` and any `features/*/manifest.json`. Extend what exists before making something similar.
+- **Read first:** `README.md`, `core/manifest.json` and any `features/*/manifest.json`.
+- **Reuse first.** Search the owning module and shared core for existing components, styles, routes, and helpers. Reuse or extend an existing implementation when its behavior fits. For UI, reuse components when their behavior and accessibility fit. Share button and input styles, variants, and design tokens while preserving each element’s HTML semantics, keyboard behavior, and focus states. Update shared styles in the component or theme.
 - **Clear request:** build. State any assumptions in one line.
 - **Unknown what to build:** ask one open question ("What do you want to build? Include anything you've decided; skip what you don't know") and nothing else.
 - **Thin or unsure:** reply with a short plan (what you understood, the look, pages in one line each) ending "Say go, or tell me what to change."
@@ -146,7 +147,7 @@ Only when yours can't work without it, or uses its data.
 - **Login** (when the workflow requires it): add the feature `auth`. If the app stores passwords, use a maintained password-hashing implementation.
   For browser sessions, set `HttpOnly`, `Secure` and an appropriate `SameSite` policy. Export a `requireUser()` from its `backend/index.ts`; features
   call it in every protected loader and API, and list `auth` in `requires`.
-- Free by default: no paid or third-party service or script unless asked. No unneeded dependencies or duplicate code. Delete what you don't use.
+- Free by default: no paid or third-party service or script unless asked. No unneeded dependencies. Delete what you don't use.
 
 ## 5. Design
 The starter has no look of its own, on purpose. Design one for this product; aim for a polished commercial product:
@@ -156,6 +157,7 @@ The starter has no look of its own, on purpose. Design one for this product; aim
 - Free system or self-hosted fonts; no UI library unless asked.
 
 ## 6. Done when
+- Review the diff for duplicated behavior and styles. Keep feature-specific code with its owner and extract shared code when multiple callers need the same behavior.
 - `npm run build` and `npm test` pass. Show the result with `npm run start` (minified), not the dev server.
 - You ran it, loaded every page with no console or server errors, and checked desktop and phone width.
 - `welcome.html` is deleted (the home page replaces it), unless the user wants to keep the manual.
